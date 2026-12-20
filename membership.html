@@ -1,0 +1,1137 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Membership | Highlands Coffee</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- CSS viết trực tiếp trong HTML -->
+    <style>
+        :root {
+            --highlands-red: #b5121b;
+            --highlands-dark: #850d15;
+            --highlands-cream: #f8f1e7;
+            --highlands-paper: #fffdf9;
+            --highlands-text: #30241f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--highlands-paper);
+            color: var(--highlands-text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ANNOUNCEMENT */
+
+        .announcement {
+            background: var(--highlands-dark);
+            color: white;
+            padding: 9px 12px;
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--highlands-paper);
+            box-shadow: 0 2px 12px #00000008;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--highlands-red) !important;
+            font-weight: 800;
+            letter-spacing: 1px;
+            font-size: 15px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border: 2px solid #e4c69c;
+            outline: 1px solid var(--highlands-red);
+            border-radius: 50%;
+            background: var(--highlands-red);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-family: Georgia, serif;
+            font-size: 27px;
+        }
+
+        .brand-subtitle {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 4px;
+        }
+
+        .navbar .nav-link {
+            color: #4c4039;
+            font-size: 13px;
+            margin: 0 5px;
+            transition: color .2s;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--highlands-red);
+        }
+
+        .btn-highlands {
+            background: var(--highlands-red);
+            color: white;
+            border: 1px solid var(--highlands-red);
+            border-radius: 0;
+            padding: 12px 20px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .btn-highlands:hover {
+            background: var(--highlands-dark);
+            color: white;
+            border-color: var(--highlands-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-highlands {
+            color: var(--highlands-red);
+            background: transparent;
+            border: 1px solid var(--highlands-red);
+            border-radius: 0;
+            padding: 12px 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .btn-outline-highlands:hover {
+            background: var(--highlands-red);
+            color: white;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: var(--highlands-red);
+            color: white;
+            padding: 85px 0 75px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border: 1px solid #ffffff25;
+            border-radius: 50%;
+            top: -250px;
+            right: -100px;
+        }
+
+        .hero-label,
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .hero-label {
+            color: #f1d5b0;
+        }
+
+        .hero-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(42px, 5.2vw, 72px);
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin: 25px 0;
+        }
+
+        .hero-title em {
+            color: #f3d3a5;
+        }
+
+        .hero-description {
+            max-width: 480px;
+            font-size: 14px;
+            line-height: 1.9;
+            color: #ffffffd9;
+        }
+
+        .hero-note {
+            margin-top: 30px;
+            font-size: 11px;
+            color: #ffffffc9;
+        }
+
+        /* CSS CUP ILLUSTRATION */
+
+        .coffee-art {
+            min-height: 390px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .coffee-sun {
+            position: absolute;
+            width: min(75%, 340px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #e9c89f;
+        }
+
+        .coffee-cup {
+            position: relative;
+            z-index: 2;
+            width: 205px;
+            transform: rotate(-6deg);
+            filter: drop-shadow(15px 20px 12px #4c00002c);
+        }
+
+        .cup-lid {
+            width: 100%;
+            height: 28px;
+            background: linear-gradient(#fffdf6, #d9c9b3);
+            border: 4px solid #fff8ed;
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cup-body {
+            height: 240px;
+            background: linear-gradient(
+                100deg,
+                #fffaf0,
+                #e9dbc8 75%,
+                #d5c0a7
+            );
+            clip-path: polygon(0 0, 100% 0, 83% 100%, 17% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cup-logo {
+            color: var(--highlands-red);
+            text-align: center;
+            font: 700 70px Georgia, serif;
+            line-height: .9;
+        }
+
+        .cup-logo span {
+            display: block;
+            font: 700 10px Arial, sans-serif;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .cup-logo small {
+            display: block;
+            font: 700 8px Arial, sans-serif;
+            letter-spacing: 3px;
+            margin-top: 5px;
+        }
+
+        .coffee-sticker {
+            position: absolute;
+            z-index: 3;
+            top: 13%;
+            right: 3%;
+            width: 85px;
+            height: 85px;
+            background: white;
+            color: var(--highlands-red);
+            border-radius: 50%;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.4;
+            transform: rotate(10deg);
+        }
+
+        /* SECTION GENERAL */
+
+        .section-padding {
+            padding: 90px 0;
+        }
+
+        .section-label {
+            color: var(--highlands-red);
+        }
+
+        .section-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .section-title em {
+            color: var(--highlands-red);
+        }
+
+        .section-description {
+            max-width: 600px;
+            margin: 20px auto 0;
+            color: #756b64;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* BENEFITS */
+
+        .benefits-section {
+            background: var(--highlands-cream);
+        }
+
+        .benefit-card {
+            min-height: 285px;
+            padding: 30px;
+            position: relative;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px #00000012;
+        }
+
+        .benefit-red {
+            background: var(--highlands-red);
+            color: white;
+        }
+
+        .benefit-cream {
+            background: #e8d6bd;
+            color: var(--highlands-text);
+        }
+
+        .benefit-dark {
+            background: #29211d;
+            color: white;
+        }
+
+        .benefit-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+        }
+
+        .benefit-number {
+            position: absolute;
+            top: 35px;
+            right: 28px;
+            font-size: 11px;
+            opacity: .7;
+        }
+
+        .benefit-card h3 {
+            font: 700 23px Georgia, serif;
+            margin-top: 38px;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card p {
+            font-size: 12px;
+            line-height: 1.9;
+            opacity: .85;
+        }
+
+        .disclaimer {
+            color: #81766d;
+            font-size: 11px;
+            margin-top: 18px;
+        }
+
+        /* MEMBERSHIP STEPS */
+
+        .membership-visual {
+            min-height: 400px;
+            background: #f1e2ce;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .membership-visual::before {
+            content: "";
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border: 1px solid #b5121b45;
+            border-radius: 50%;
+        }
+
+        .membership-card {
+            position: relative;
+            z-index: 1;
+            width: 230px;
+            min-height: 300px;
+            padding: 25px;
+            background: var(--highlands-red);
+            color: white;
+            box-shadow: 14px 18px 0 #5f15181a;
+            transform: rotate(-6deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .membership-card .card-top,
+        .membership-card .card-bottom {
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
+
+        .membership-emblem {
+            width: 85px;
+            height: 85px;
+            border: 2px solid #e8cba4;
+            outline: 1px solid #e8cba4;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font: 700 48px Georgia, serif;
+            margin: 25px 0 15px;
+        }
+
+        .membership-card h3 {
+            font-size: 12px;
+            line-height: 1.6;
+            letter-spacing: 2px;
+        }
+
+        .membership-card .card-bottom {
+            margin-top: 20px;
+            color: #f1d5b0;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 18px;
+            padding: 18px 0;
+            border-bottom: 1px solid #30241f20;
+        }
+
+        .step-number {
+            color: var(--highlands-red);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .step-item h3 {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .step-item p {
+            color: #756b64;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* FAQ */
+
+        .faq-section {
+            background: #f7f1e8;
+        }
+
+        .accordion-item {
+            border: 0;
+            border-bottom: 1px solid #30241f20;
+            border-radius: 0 !important;
+            background: transparent;
+        }
+
+        .accordion-button {
+            padding: 22px 5px;
+            font-size: 14px;
+            font-weight: 600;
+            background: transparent;
+            box-shadow: none !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--highlands-red);
+            background: transparent;
+        }
+
+        .accordion-body {
+            padding: 0 5px 22px;
+            color: #756b64;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* CTA */
+
+        .final-cta {
+            background: #f0e1cd;
+            padding: 85px 20px;
+            text-align: center;
+        }
+
+        .final-cta p {
+            font-size: 13px;
+            color: #756b64;
+            margin: 20px 0 25px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #29211d;
+            color: white;
+            padding: 35px 0 20px;
+        }
+
+        .footer .footer-description {
+            color: #cbbdb1;
+            font-size: 12px;
+        }
+
+        .footer-links a {
+            display: inline-block;
+            margin: 5px 12px 5px 0;
+            color: #e0d4c8;
+            font-size: 12px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #ffffff22;
+            padding-top: 18px;
+            margin-top: 25px;
+            color: #b8aaa0;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 767.98px) {
+            .announcement {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .hero {
+                padding: 60px 0 35px;
+            }
+
+            .hero-title {
+                font-size: 47px;
+            }
+
+            .coffee-art {
+                min-height: 340px;
+                margin-top: 20px;
+            }
+
+            .coffee-cup {
+                transform: rotate(-6deg) scale(.82);
+            }
+
+            .coffee-sticker {
+                right: 5%;
+                top: 10%;
+            }
+
+            .section-padding {
+                padding: 65px 0;
+            }
+
+            .benefit-card {
+                min-height: 230px;
+            }
+
+            .benefit-card h3 {
+                margin-top: 28px;
+            }
+
+            .membership-visual {
+                min-height: 350px;
+                margin-bottom: 35px;
+            }
+
+            .membership-card {
+                transform: rotate(-5deg) scale(.9);
+            }
+
+            .footer-links {
+                margin-top: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement">
+        MỖI NGÀY THÊM VUI — MỖI LY THÊM GẮN KẾT
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container py-2">
+
+            <a class="navbar-brand" href="#home">
+                <span class="brand-icon">H</span>
+                <span>
+                    HIGHLANDS
+                    <span class="brand-subtitle">COFFEE</span>
+                </span>
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Mở menu"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Trang chủ</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#benefits">Quyền lợi</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#steps">Cách tham gia</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a href="#join" class="btn btn-highlands">
+                            Tham gia ngay ↗
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="row align-items-center">
+
+                    <div class="col-lg-6">
+                        <p class="hero-label">
+                            HIGHLANDS COFFEE MEMBERSHIP
+                        </p>
+
+                        <h1 class="hero-title">
+                            Mỗi khoảnh khắc<br>
+                            thêm <em>đậm đà.</em>
+                        </h1>
+
+                        <p class="hero-description">
+                            Gia nhập cộng đồng yêu cà phê, tận hưởng
+                            những ưu đãi dành riêng cho bạn và biến
+                            mỗi lần ghé Highlands thành một trải
+                            nghiệm đáng nhớ.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+                            <a href="#benefits" class="btn btn-light rounded-0 px-4 py-3 text-danger fw-bold">
+                                Khám phá quyền lợi →
+                            </a>
+
+                            <a href="#steps" class="btn btn-outline-light rounded-0 px-4 py-3">
+                                Tìm hiểu thêm ↓
+                            </a>
+                        </div>
+
+                        <p class="hero-note">
+                            ✦ Cà phê ngon hơn khi niềm vui được sẻ chia.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="coffee-art">
+                            <div class="coffee-sun"></div>
+
+                            <div class="coffee-cup">
+                                <div class="cup-lid"></div>
+
+                                <div class="cup-body">
+                                    <div class="cup-logo">
+                                        H
+                                        <span>HIGHLANDS</span>
+                                        <small>COFFEE</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="coffee-sticker">
+                                GOOD<br>VIBES<br>ONLY
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- INTRO -->
+        <section class="section-padding text-center">
+            <div class="container">
+
+                <p class="section-label">
+                    ĐẶC QUYỀN DÀNH RIÊNG CHO BẠN
+                </p>
+
+                <h2 class="section-title mt-3">
+                    Thích Highlands,<br>
+                    <em>thích hơn mỗi ngày.</em>
+                </h2>
+
+                <p class="section-description">
+                    Không chỉ là một ly cà phê. Đó còn là những ưu đãi
+                    nhỏ, những niềm vui bất ngờ và sự trân trọng dành
+                    cho mỗi lần bạn lựa chọn Highlands Coffee.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- BENEFITS -->
+        <section class="benefits-section section-padding" id="benefits">
+            <div class="container">
+
+                <div class="row align-items-end mb-5">
+                    <div class="col-lg-7">
+                        <p class="section-label">MEMBER PERKS</p>
+                        <h2 class="section-title">
+                            Thành viên nhận gì?
+                        </h2>
+                    </div>
+
+                    <div class="col-lg-5 mt-3 mt-lg-0">
+                        <p class="text-secondary mb-0">
+                            Những điều thú vị đang chờ bạn trên hành
+                            trình thưởng thức cà phê.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <article class="benefit-card benefit-red h-100">
+                            <div class="benefit-icon">✦</div>
+                            <span class="benefit-number">01</span>
+
+                            <h3>Ưu đãi đặc biệt</h3>
+
+                            <p>
+                                Cập nhật các chương trình ưu đãi và
+                                khuyến mãi dành cho khách hàng thành viên.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="benefit-card benefit-cream h-100">
+                            <div class="benefit-icon">♡</div>
+                            <span class="benefit-number">02</span>
+
+                            <h3>Quà tặng bất ngờ</h3>
+
+                            <p>
+                                Thêm niềm vui với những dịp đặc biệt
+                                và chương trình tri ân thành viên.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="benefit-card benefit-dark h-100">
+                            <div class="benefit-icon">☕</div>
+                            <span class="benefit-number">03</span>
+
+                            <h3>Trải nghiệm riêng</h3>
+
+                            <p>
+                                Khám phá tin tức, sản phẩm mới và
+                                hoạt động dành cho cộng đồng Highlands.
+                            </p>
+                        </article>
+                    </div>
+
+                </div>
+
+                <p class="disclaimer">
+                    * Quyền lợi thực tế tùy theo chương trình chính
+                    thức và điều kiện áp dụng.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- STEPS -->
+        <section class="section-padding" id="steps">
+            <div class="container">
+                <div class="row align-items-center g-lg-5">
+
+                    <div class="col-lg-5">
+                        <div class="membership-visual">
+                            <div class="membership-card">
+                                <span class="card-top">
+                                    YOUR COFFEE MOMENT
+                                </span>
+
+                                <div class="membership-emblem">H</div>
+
+                                <h3>
+                                    HIGHLANDS<br>COFFEE
+                                </h3>
+
+                                <span class="card-bottom">
+                                    MEMBERSHIP
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <p class="section-label">
+                            START YOUR JOURNEY
+                        </p>
+
+                        <h2 class="section-title mb-4">
+                            Ba bước nhỏ,<br>
+                            thêm nhiều <em>niềm vui.</em>
+                        </h2>
+
+                        <div class="step-item">
+                            <span class="step-number">01</span>
+                            <div>
+                                <h3>Tìm hiểu chương trình</h3>
+                                <p>
+                                    Khám phá thông tin và điều kiện
+                                    tham gia thành viên.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="step-item">
+                            <span class="step-number">02</span>
+                            <div>
+                                <h3>Đăng ký tài khoản</h3>
+                                <p>
+                                    Làm theo hướng dẫn trên kênh
+                                    chính thức khi đăng ký.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="step-item">
+                            <span class="step-number">03</span>
+                            <div>
+                                <h3>Tận hưởng ưu đãi</h3>
+                                <p>
+                                    Theo dõi quyền lợi và chương
+                                    trình dành cho thành viên.
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="#join" class="btn btn-highlands mt-4">
+                            Tôi muốn tham gia →
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section section-padding" id="faq">
+            <div class="container">
+
+                <div class="text-center mb-5">
+                    <p class="section-label">NEED TO KNOW</p>
+                    <h2 class="section-title">
+                        Câu hỏi thường gặp
+                    </h2>
+                </div>
+
+                <div class="accordion mx-auto" id="faqAccordion"
+                     style="max-width: 850px;">
+
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button
+                                class="accordion-button"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faqOne"
+                                aria-expanded="true"
+                                aria-controls="faqOne"
+                            >
+                                Làm thế nào để tham gia Membership?
+                            </button>
+                        </h3>
+
+                        <div
+                            id="faqOne"
+                            class="accordion-collapse collapse show"
+                            data-bs-parent="#faqAccordion"
+                        >
+                            <div class="accordion-body">
+                                Hãy kiểm tra hướng dẫn đăng ký mới nhất
+                                trên các kênh chính thức của Highlands Coffee.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faqTwo"
+                                aria-expanded="false"
+                                aria-controls="faqTwo"
+                            >
+                                Thành viên có những quyền lợi gì?
+                            </button>
+                        </h3>
+
+                        <div
+                            id="faqTwo"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion"
+                        >
+                            <div class="accordion-body">
+                                Quyền lợi có thể thay đổi theo từng
+                                chương trình. Hãy tham khảo thông tin
+                                chính thức để biết điều kiện áp dụng.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faqThree"
+                                aria-expanded="false"
+                                aria-controls="faqThree"
+                            >
+                                Tôi xem thông tin chương trình ở đâu?
+                            </button>
+                        </h3>
+
+                        <div
+                            id="faqThree"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion"
+                        >
+                            <div class="accordion-body">
+                                Hãy theo dõi website và các kênh truyền
+                                thông chính thức của Highlands Coffee.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="final-cta" id="join">
+            <div class="container">
+
+                <p class="section-label">
+                    YOUR NEXT FAVORITE MOMENT
+                </p>
+
+                <h2 class="section-title">
+                    Một ly cà phê.<br>
+                    <em>Thêm ngàn kết nối.</em>
+                </h2>
+
+                <p>
+                    Khám phá thêm về Highlands Coffee và những
+                    trải nghiệm dành cho bạn.
+                </p>
+
+                <a
+                    href="https://www.highlandscoffee.com.vn/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-highlands"
+                >
+                    Đến Highlands Coffee ↗
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="row align-items-center gy-4">
+
+                <div class="col-md-4">
+                    <a href="#home" class="navbar-brand text-white">
+                        <span class="brand-icon">H</span>
+                        <span>
+                            HIGHLANDS
+                            <span class="brand-subtitle">COFFEE</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <p class="footer-description mb-0">
+                        Một phần của ngày vui.
+                    </p>
+                </div>
+
+                <div class="col-md-4 footer-links">
+                    <a href="#benefits">Quyền lợi</a>
+                    <a href="#steps">Cách tham gia</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © <span id="currentYear"></span>
+                Highlands Coffee Membership — Giao diện demo học tập.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript viết trực tiếp trong HTML -->
+    <script>
+        // Tự động cập nhật năm ở footer
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        // Cuộn mượt đến các mục trong trang
+        document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+            link.addEventListener("click", function (event) {
+                const targetId = this.getAttribute("href");
+
+                if (!targetId || targetId === "#") return;
+
+                const target = document.querySelector(targetId);
+
+                if (target) {
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+
+                    // Đóng navbar Bootstrap sau khi chọn mục
+                    const navbarElement =
+                        document.getElementById("mainNavbar");
+
+                    if (
+                        navbarElement &&
+                        navbarElement.classList.contains("show") &&
+                        window.bootstrap
+                    ) {
+                        bootstrap.Collapse
+                            .getOrCreateInstance(navbarElement)
+                            .hide();
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
